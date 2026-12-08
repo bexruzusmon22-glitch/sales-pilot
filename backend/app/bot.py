@@ -70,7 +70,7 @@ async def admin_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not settings.webapp_url.startswith("https://"):
         await update.message.reply_text("Admin panel hozir ochilmaydi: WEBAPP_URL HTTPS bo'lishi kerak.")
         return
-    url = settings.webapp_url.rstrip("/") + "/#admin"
+    url = settings.webapp_url.rstrip("/") + "/?admin=1"
     keyboard = [[InlineKeyboardButton("🔐 Admin panelni ochish", web_app=WebAppInfo(url=url))]]
     await update.message.reply_text(
         "Admin panel. Kirish uchun admin parolini kiriting.",
