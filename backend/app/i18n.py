@@ -19,6 +19,12 @@ TEXT = {
         "status": "📦 {no}: holat — {status}",
         "eta": "⏱ Taxminiy yetib borish vaqti: {eta} (taxminiy, kafolat emas)",
         "delivered": "🎉 {no}: buyurtmangiz yetkazildi. Xaridingiz uchun rahmat!",
+        "menu_text": "{store} — do‘kon menyusi.\nQuyidagilardan birini tanlang:",
+        "orders_btn": "📦 Buyurtmalarim",
+        "lang_btn": "🌐 Til",
+        "help_btn": "❓ Yordam",
+        "orders_title": "Oxirgi buyurtmalaringiz:",
+        "no_orders": "Hozircha buyurtmalar yo‘q.",
     },
     "ru": {
         "choose": "Tilni tanlang / Выберите язык",
@@ -33,6 +39,12 @@ TEXT = {
         "status": "📦 {no}: статус — {status}",
         "eta": "⏱ Ориентировочное время доставки: {eta} (примерно, без гарантии)",
         "delivered": "🎉 {no}: заказ доставлен. Спасибо за покупку!",
+        "menu_text": "{store} — меню магазина.\nВыберите действие:",
+        "orders_btn": "📦 Мои заказы",
+        "lang_btn": "🌐 Язык",
+        "help_btn": "❓ Помощь",
+        "orders_title": "Ваши последние заказы:",
+        "no_orders": "Заказов пока нет.",
     },
 }
 
@@ -40,6 +52,13 @@ STATUS_RU = {
     "new": "Новый", "confirmed": "Подтверждён", "preparing": "Собирается",
     "on_the_way": "В пути", "delivered": "Доставлен", "cancelled": "Отменён",
 }
+
+
+def status_name(lang: str, status: str) -> str:
+    if lang == "ru":
+        return STATUS_RU.get(status, status)
+    from .orders import STATUS_LABEL  # local import: orders imports this module
+    return STATUS_LABEL.get(status, status)
 
 
 def t(lang: str, key: str, **kw) -> str:
