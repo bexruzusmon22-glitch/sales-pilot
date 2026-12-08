@@ -283,3 +283,6 @@ html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjus
 .variants { display: grid; gap: 8px; }
 .variant-row { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr auto; gap: 8px; align-items: center; }
 .variant-row input { min-width: 0; }
+/* Radio/checkbox must keep their natural size (global input rule stretches them to full width). */
+.pc-radio input[type="radio"], .pc-radio input[type="checkbox"] { width: auto; flex: 0 0 auto; margin: 0; }
+.pc-radio { justify-content: flex-start; text-align: left; }
